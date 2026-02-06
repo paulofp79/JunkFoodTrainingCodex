@@ -32,6 +32,8 @@ const normalize = (value) => value.trim().toLowerCase();
 
 export default function Home() {
   const [food, setFood] = useState("");
+  const [description, setDescription] = useState("");
+  const trimmedDescription = description.trim();
 
   const result = useMemo(() => {
     const cleaned = normalize(food);
@@ -107,11 +109,36 @@ export default function Home() {
             />
             <button
               type="button"
-              onClick={() => setFood("")}
+              onClick={() => {
+                setFood("");
+                setDescription("");
+              }}
               className="rounded-lg border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-50"
             >
               Clear
             </button>
+          </div>
+          <div className="mt-4">
+            <label
+              className="text-sm font-semibold text-slate-700"
+              htmlFor="food-description"
+            >
+              Short description (optional)
+            </label>
+            <div className="mt-2 space-y-2">
+              <textarea
+                id="food-description"
+                rows={2}
+                maxLength={140}
+                className="w-full resize-none rounded-lg border border-slate-300 px-4 py-3 text-base text-slate-900 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200"
+                placeholder="Add a quick note, like how it tastes or how it is cooked."
+                value={description}
+                onChange={(event) => setDescription(event.target.value)}
+              />
+              <p className="text-xs text-slate-500">
+                {trimmedDescription.length}/140 characters
+              </p>
+            </div>
           </div>
 
           <div className="mt-6 flex flex-col gap-3 rounded-xl bg-slate-50 p-4">
@@ -123,6 +150,12 @@ export default function Home() {
               {result.label}
             </span>
             <p className="text-sm text-slate-600">{result.detail}</p>
+            {trimmedDescription ? (
+              <p className="text-sm text-slate-500">
+                <span className="font-semibold text-slate-600">Your note:</span>{" "}
+                {trimmedDescription}
+              </p>
+            ) : null}
           </div>
         </section>
 
